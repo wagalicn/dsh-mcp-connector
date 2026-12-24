@@ -1,5 +1,5 @@
-url: https://github.com/duhu2000/dsh-mcp-connector
-name: duhu2000/dsh-mcp-connector
+url: https://github.com/wagalicn/dsh-mcp-connector
+name: wagalicn/dsh-mcp-connector
 category: tools
 description:
   en: 'MCP Connector for DeepSeek Harness: a specialist MCP marketplace and MCP manager panel for Model Context Protocol data sources. Connect enterprise, financial, legal, patent, research and geospatial data; manage authorization, search tools and troubleshoot connections. Supports OAuth, API keys and HTTP/stdio. Provider permissions and fees apply.'

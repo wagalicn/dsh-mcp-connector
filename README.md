@@ -1,5 +1,7 @@
 # MCP连接器：DeepSeek Harness 的专业数据源市场
 
+> **内网增强 fork**：基于 [duhu2000/dsh-mcp-connector](https://github.com/duhu2000/dsh-mcp-connector)（MIT）二开，由 wagalicn 维护。新增公司内网 MCP 支持：按主机名/后缀/CIDR 放行的内网白名单、内网明文 HTTP、私有 CA 证书、HTTP 代理。安装：`dsh plugin --profile desktop add github:wagalicn/dsh-mcp-connector`（npm 发布后可用 `add @wagalicn/dsh-mcp-connector`）。配置项 `intranetAllowlist` / `intranetCaCertFiles` / `proxyUrl` 说明见 [cordis.patch.yml](cordis.patch.yml)。
+
 
 
 > DeepSeek Harness 的 MCP 数据市场：汇聚各类垂直领域数据厂商与开放数据源，通过超百个 MCP连接器接入 MCP Server，统一授权、查找工具与连接排障。
@@ -11,14 +13,14 @@
 
 | 分类 | 连接器数量 | 主要连接器 |
 |---|---:|---|
-| [企业数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E4%BC%81%E4%B8%9A%E6%95%B0%E6%8D%AE) | 2 | [企查查·企业工商](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[企查查·招投标](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json) |
+| [企业数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E4%BC%81%E4%B8%9A%E6%95%B0%E6%8D%AE) | 2 | [企查查·企业工商](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[企查查·招投标](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json) |
 | [金融投资](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E9%87%91%E8%9E%8D%E6%8A%95%E8%B5%84) | 22 | [Wind·股票数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/wind-stock-data.json)、[TuShare](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/tushare.json)、[AKShare](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/akshare.json) 等 |
-| [法律合规](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%B3%95%E5%BE%8B%E5%90%88%E8%A7%84) | 7 | [企查查·法律数据](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[北大法宝·法律检索](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/pkulaw-legal.json)、[巴西参议院开放数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/brazil-senate-open-data.json) 等 |
+| [法律合规](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%B3%95%E5%BE%8B%E5%90%88%E8%A7%84) | 7 | [企查查·法律数据](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[北大法宝·法律检索](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/pkulaw-legal.json)、[巴西参议院开放数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/brazil-senate-open-data.json) 等 |
 | [调研分析](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E8%B0%83%E7%A0%94%E5%88%86%E6%9E%90) | 58 | [飞常准航空数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/variflight-aviation-data.json)、[智慧芽专利与文献](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/patsnap.json)、[OpenAlex 全球学术研究](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/openalex-research-catalog.json) 等 |
 | [办公协作](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%8A%9E%E5%85%AC%E5%8D%8F%E4%BD%9C) | 17 | [腾讯文档](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/tencent-docs.json)、[飞书开放平台](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/feishu.json)、[Notion](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/notion.json) 等 |
 | [开发工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7) | 24 | [GitHub](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/github.json)、[Playwright](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/playwright.json)、[Chrome DevTools](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/chrome-devtools.json) 等 |
 | [设计创意](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E8%AE%BE%E8%AE%A1%E5%88%9B%E6%84%8F) | 10 | [Canva 可画](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/canva.json)、[draw.io](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/drawio.json)、[可灵 AI（AceDataCloud）](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/kling.json) 等 |
-| [效率工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7) | 7 | [企查查·智能文档解析](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[高德地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/amap.json)、[百度地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/baidu-maps.json) 等 |
+| [效率工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7) | 7 | [企查查·智能文档解析](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[高德地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/amap.json)、[百度地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/baidu-maps.json) 等 |
 | [其他](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%85%B6%E4%BB%96) | 2 | [FlyBest·AI 订酒店](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/flybest-hotels.json)、[QVerisMCP](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/qveris-capability-network.json) |
 
 [完整分类目录](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md) · [近期新增](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/RECENT-ADDITIONS.md)
@@ -30,7 +32,7 @@ OAuth 是否可用取决于服务商的客户端注册、账号权限与授权�
 
 > 注：“技能扩展”指通过 MCP 工具和 Prompt 扩展智能体能力，本包不会伪装成独立 DSH Skill。
 
-[English documentation](https://github.com/duhu2000/dsh-mcp-connector/blob/main/README.en.md) · [English overview](#english-overview)
+[English documentation](https://github.com/wagalicn/dsh-mcp-connector/blob/main/README.en.md) · [English overview](#english-overview)
 
 ### English overview
 
@@ -38,9 +40,9 @@ OAuth 是否可用取决于服务商的客户端注册、账号权限与授权�
 
 Install into the profile loaded by your host: use `--profile desktop` with the Desktop-provided CLI, or `--profile web` for default Web. See [installation](#安装), then select **EN** in the toolbar. The interface supports Chinese and English; provider descriptions and user content keep their original language. Provider accounts, permissions and any provider fees are separate from this plugin. Saving a connection or discovering tools does not guarantee a successful business call.
 
-![MCP Connector — English interface](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/01-market-overview.jpg)
+![MCP Connector — English interface](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/01-market-overview.jpg)
 
-*Credential-free Mock demonstration; counts are fixtures, not production statistics.* [Full English guide and demo](https://github.com/duhu2000/dsh-mcp-connector/blob/main/README.en.md)
+*Credential-free Mock demonstration; counts are fixtures, not production statistics.* [Full English guide and demo](https://github.com/wagalicn/dsh-mcp-connector/blob/main/README.en.md)
 
 ### 中文界面与使用说明
 
@@ -50,7 +52,7 @@ Install into the profile loaded by your host: use `--profile desktop` with the D
 
 首页“推荐”默认展开十张数据源卡片：企查查·企业工商、Wind·股票数据、高德地图、智慧芽专利与文献、企查查·法律数据、北大法宝·法律检索、TuShare、OpenAlex 全球学术研究、PubMed 生物医学文献、IMF 全球宏观经济统计。按固定顺序展示，不因连接状态重排；这是数据场景推荐，不是使用量排行。社区接入不代表数据机构官方 MCP；授权、额度与实际调用需分别验证。办公与开发连接器仍可通过分类和搜索找到。
 
-![Homepage recommendations](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/08-ten-recommendations.jpg)
+![Homepage recommendations](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/08-ten-recommendations.jpg)
 
 ### 工具查找与故障处理
 
@@ -66,14 +68,14 @@ Install into the profile loaded by your host: use `--profile desktop` with the D
 
 真实工具的按需加载需要与完整工具定义指纹绑定的独立只读核验及受信签名证据，合并重复来源还需要单独的等价核验。管理员须为目标环境配置信任公钥并交付审核证据。真实模型的 Token 节省效果仍待实测。[启用条件、证据交付与回退](docs/SESSION-TOOL-INJECTION.md#企查查企业数据智能按需模式)
 
-[用户手册](docs/USER-GUIDE.md) · [第三方连接器上架指南](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md) · [首次贡献](docs/FIRST-CONTRIBUTION.md) · [参与贡献](CONTRIBUTING.md) · [问题反馈](https://github.com/duhu2000/dsh-mcp-connector/issues)
+[用户手册](docs/USER-GUIDE.md) · [第三方连接器上架指南](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md) · [首次贡献](docs/FIRST-CONTRIBUTION.md) · [参与贡献](CONTRIBUTING.md) · [问题反馈](https://github.com/wagalicn/dsh-mcp-connector/issues)
 
-[![CI](https://github.com/duhu2000/dsh-mcp-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/duhu2000/dsh-mcp-connector/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/dsh-mcp-connector.svg)](https://www.npmjs.com/package/dsh-mcp-connector)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-mcp-connector.svg)](https://www.npmjs.com/package/dsh-mcp-connector)
-[![GitHub stars](https://img.shields.io/github/stars/duhu2000/dsh-mcp-connector?style=flat)](https://github.com/duhu2000/dsh-mcp-connector/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/duhu2000/dsh-mcp-connector?style=flat)](https://github.com/duhu2000/dsh-mcp-connector/forks)
-[![GitHub Release](https://img.shields.io/github/v/release/duhu2000/dsh-mcp-connector)](https://github.com/duhu2000/dsh-mcp-connector/releases/latest)
+[![CI](https://github.com/wagalicn/dsh-mcp-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/wagalicn/dsh-mcp-connector/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@wagalicn/dsh-mcp-connector.svg)](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)
+[![npm downloads](https://img.shields.io/npm/dm/@wagalicn/dsh-mcp-connector.svg)](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)
+[![GitHub stars](https://img.shields.io/github/stars/wagalicn/dsh-mcp-connector?style=flat)](https://github.com/wagalicn/dsh-mcp-connector/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/wagalicn/dsh-mcp-connector?style=flat)](https://github.com/wagalicn/dsh-mcp-connector/forks)
+[![GitHub Release](https://img.shields.io/github/v/release/wagalicn/dsh-mcp-connector)](https://github.com/wagalicn/dsh-mcp-connector/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Registry connectors](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fduhu2000%2Fdsh-mcp-connector-registry%2Fmain%2Fcatalog-stats.json&query=%24.registryCount&label=Registry%20connectors&color=5865f2)](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/catalog-stats.json)
 [![Marketplace cards](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fduhu2000%2Fdsh-mcp-connector-registry%2Fmain%2Fcatalog-stats.json&query=%24.marketCount&label=Marketplace%20cards&color=16a34a)](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/catalog-stats.json)
@@ -87,22 +89,22 @@ Install into the profile loaded by your host: use `--profile desktop` with the D
 目录随正式卡片上架更新，无需等待插件发版。候选草稿不计入已上架数量；连接与工具发现成功不等于全部业务调用已验证。
 
 <!-- npm-download-trend:start -->
-[![npm 累计下载趋势](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/metrics/npm-downloads.png)](https://github.com/duhu2000/dsh-mcp-connector/blob/main/docs/metrics/npm-downloads.json)
+[![npm 累计下载趋势](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/metrics/npm-downloads.png)](https://github.com/wagalicn/dsh-mcp-connector/blob/main/docs/metrics/npm-downloads.json)
 npm 下载次数包含升级、重复安装及自动化下载，不等于独立用户数或成功安装数；数据截止日期见图中 UTC 标注。[安装使用](#开始使用) · [首次成功教程](docs/tutorials/FIRST-SUCCESS-SCENARIOS.md)
 <!-- npm-download-trend:end -->
 
 ## 开始使用
 
-在插件市场搜索完整包名 **`dsh-mcp-connector`**，或按当前宿主实际加载的 profile 安装。Desktop 先启动应用完成初始化，通过应用菜单“管理 dsh 命令…”注册或修复配套 CLI，完全退出应用后在新终端执行：
+在插件市场搜索完整包名 **`@wagalicn/dsh-mcp-connector`**，或按当前宿主实际加载的 profile 安装。Desktop 先启动应用完成初始化，通过应用菜单“管理 dsh 命令…”注册或修复配套 CLI，完全退出应用后在新终端执行：
 
 ```bash
-dsh plugin --profile desktop add dsh-mcp-connector
+dsh plugin --profile desktop add @wagalicn/dsh-mcp-connector
 ```
 
 默认 Web 使用：
 
 ```bash
-dsh plugin --profile web add dsh-mcp-connector
+dsh plugin --profile web add @wagalicn/dsh-mcp-connector
 ```
 
 自定义部署请替换 profile 名称；设置了 `DSH_HOME` 时，终端须沿用与宿主相同的值。npm 安装的 CLI 可能拒绝管理 `desktop`，此时应使用 Desktop 配套 CLI。
@@ -119,9 +121,9 @@ Desktop 需要完全退出并重新启动应用；Web 需要停止原 `dsh web` 
 
 [首次成功入口：安装 → 连接 → 找到工具 → 首次只读调用](docs/tutorials/README.md)。按任务深入：[三个可验收场景包](docs/tutorials/FIRST-SUCCESS-SCENARIOS.md) · [迁移现有 `mcpServers` JSON](docs/tutorials/JSON-MIGRATION.md) · [OAuth 授权诊断](docs/tutorials/OAUTH-DIAGNOSTICS.md) · [跨连接找工具与恢复](docs/tutorials/TOOL-SEARCH-RECOVERY.md) · [可信状态文案](docs/tutorials/TRUSTED-STATUS-COPY.md)。
 
-![MCP 连接器界面演示](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/demo.gif)
+![MCP 连接器界面演示](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/demo.gif)
 
-如果它帮你更快地接入 MCP Server，欢迎 [GitHub 点个 Star](https://github.com/duhu2000/dsh-mcp-connector/stargazers)、[提交新的连接器](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md)或[参与贡献](CONTRIBUTING.md)。
+如果它帮你更快地接入 MCP Server，欢迎 [GitHub 点个 Star](https://github.com/wagalicn/dsh-mcp-connector/stargazers)、[提交新的连接器](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md)或[参与贡献](CONTRIBUTING.md)。
 
 ## MCP连接器能做什么
 
@@ -171,13 +173,13 @@ Desktop 需要完全退出并重新启动应用；Web 需要停止原 `dsh web` 
 
 | 市场总览 | 连接器详情与精选 Prompt |
 |---|---|
-| ![市场总览](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/01-market-overview.jpg) | ![连接器详情](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/02-connector-detail.jpg) |
+| ![市场总览](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/01-market-overview.jpg) | ![连接器详情](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/02-connector-detail.jpg) |
 | 工具发现、描述与独立滚动 | JSON 导入 |
-| ![工具发现](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/03-tool-discovery.jpg) | ![JSON 导入](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/04-json-import.jpg) |
+| ![工具发现](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/03-tool-discovery.jpg) | ![JSON 导入](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/04-json-import.jpg) |
 | 统一工具搜索与来源 | 参数详情与安全 Schema |
-| ![统一工具搜索](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/05-unified-tool-search.png) | ![工具参数详情](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/06-tool-parameters.png) |
+| ![统一工具搜索](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/05-unified-tool-search.png) | ![工具参数详情](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/06-tool-parameters.png) |
 | 连接诊断与最后成功缓存 |  |
-| ![连接诊断](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/07-connection-diagnostics.png) |  |
+| ![连接诊断](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/07-connection-diagnostics.png) |  |
 
 <!-- generated:media -->截图与 GIF 采集自 v0.2.133（2026-12-23）无凭据 Mock 页面，展示界面而非真实业务验收；市场数量是测试夹具。来源与更新方法见 [素材说明](docs/screenshots/README.md)。<!-- /generated:media -->
 
@@ -189,15 +191,15 @@ Desktop 使用配套 CLI，初始化后完全退出应用再安装；默认 Web 
 
 ```bash
 # Desktop 配套 CLI
-dsh plugin --profile desktop add dsh-mcp-connector
+dsh plugin --profile desktop add @wagalicn/dsh-mcp-connector
 # 默认 Web
-dsh plugin --profile web add dsh-mcp-connector
+dsh plugin --profile web add @wagalicn/dsh-mcp-connector
 ```
 
 自定义部署以实际 profile 为准，并在终端沿用宿主的 `DSH_HOME`。默认 Web 也可使用安装脚本（其他 profile 需设置 `DSH_PROFILE`）：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/install.sh)
 ```
 
 重复执行安装命令即可升级。安装或升级后需完全退出并重启 DeepSeek Harness Desktop；使用 `dsh web` 时需先停止原进程再启动，`EADDRINUSE 127.0.0.1:3080` 表示已有实例正在运行。
@@ -261,6 +263,33 @@ Bundle 默认配置位于 `cordis.patch.yml`：
 
 `catalogUrl` 默认通过 jsDelivr CDN 读取公共 [dsh-mcp-connector-registry](https://github.com/duhu2000/dsh-mcp-connector-registry)，支持 ETag/TTL 缓存；主源失败时自动尝试 GitHub raw 备用源，再回退到上次缓存或随包内置目录。jsDelivr 的分支 URL 可能存在缓存延迟，因此 Registry 合并后的新卡片不保证秒级出现。需要离线/私有模式时可将 `catalogUrl` 显式设为空字符串；显式配置其他目录 URL 时不会自动切换到公共备用源。
 
+### 内网 MCP 与私有 CA（本 fork 新增）
+
+在默认配置后追加以下字段即可连接公司内网的 MCP 服务或私有目录（不配置时行为与上游完全一致，仍默认拒绝内网/回环/明文 HTTP）：
+
+```yaml
+- id: mcp-connector
+  name: dsh-mcp-connector
+  config:
+    catalogUrl: 'https://mcp-registry.corp.example/catalog.json'
+    # 允许的私网主机名、后缀、CIDR 或字面量地址；未列出的内网目标仍被拒绝。
+    intranetAllowlist:
+      - 'mcp.corp.example'
+      - '*.svc.corp.example'
+      - '10.20.0.0/16'
+      - '192.168.1.23'
+    # 可选：私有 CA 证书 PEM 文件路径（PEM 文本本身也可直接填入）。
+    intranetCaCertFiles:
+      - 'C:/certs/corp-root-ca.pem'
+    # 可选：插件自身发起的 HTTP(S) 请求使用的 HTTP 代理（连接器的探测、健康检查、发现、OAuth 与远程目录都走它）。
+    proxyUrl: 'http://proxy.corp.example:8080'
+```
+
+- 白名单里的主机允许使用明文 `http://` 与私网/回环解析地址；元数据地址、链路本地地址、公网 IP 与未列出的内网目标仍一律拒绝。`10.0.0.0/7`、`169.254.0.0/16`、`0.0.0.0/8` 等过宽或危险范围会被校验拒绝并给出错误。
+- `proxyUrl` 非空时显式代理优先于 `HTTP_PROXY`/`HTTPS_PROXY` 环境变量；同时配置 `intranetCaCertFiles` 时，代理请求也使用该 CA。
+- **限制**：`proxyUrl` 与 `intranetCaCertFiles` 只作用于本插件自身发起的请求（健康检查、工具发现、连接校验、OAuth 探测/换取令牌、旧版 SSE host bridge、远程目录）。DSH 内置 `mcp-client` 实际建立 MCP 连接时使用它自己的 TLS 与网络栈，不读取插件的 CA/代理；若内网 HTTPS 服务使用私有 CA，请同时让操作系统信任该 CA，或为 DSH 进程设置 `NODE_EXTRA_CA_CERTS`。内网明文 HTTP 无需额外处理。
+- 修改配置后需重载插件（或重启 DSH）生效。
+
 远程目录请求（包括备用源）支持 `HTTP_PROXY`、`HTTPS_PROXY`、`NO_PROXY` 及其小写形式；同时存在时小写变量优先，未设置 `HTTPS_PROXY` 时 HTTPS 请求使用 `HTTP_PROXY`。代理地址须为 HTTP(S) URL；需要直连的目标可加入 `NO_PROXY`（例如 `localhost,127.0.0.1`）。Node.js 20+ 无需添加 `--use-env-proxy`；此行为不会修改 Host 的全局 fetch dispatcher 或 MCP 传输配置。
 
 代理变量必须存在于正在运行的 DSH 进程中。修改后请完全退出并重启 DSH Desktop，或从已设置变量的终端启动 `dsh web`；修改 Windows 用户环境变量不会更新已有进程。连接器不会读取系统代理设置，也不会猜测本机代理地址。
@@ -322,7 +351,7 @@ npm run dev:ui
 
 公共 Registry 每次合并后会生成 `catalog-stats.json`；本仓库的定时工作流每小时同步中英文介绍和统计快照。npm 页面中的静态正文随版本发布更新，上方动态统计徽标则直接读取 Registry，可在不发布新 npm 版本时保持实时数量一致。
 
-<!-- generated:version -->当前公开版本为 [`dsh-mcp-connector@0.2.133`](https://www.npmjs.com/package/dsh-mcp-connector)，对应 [GitHub Release v0.2.133](https://github.com/duhu2000/dsh-mcp-connector/releases/tag/v0.2.133)。<!-- /generated:version -->
+<!-- generated:version -->当前公开版本为 [`@wagalicn/dsh-mcp-connector@0.2.133-intranet.1`](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)，对应 [GitHub Release v0.2.133-intranet.1](https://github.com/wagalicn/dsh-mcp-connector/releases/tag/v0.2.133-intranet.1)。<!-- /generated:version -->
 
 版本能力与变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 Desktop 发版回归见 [docs/DESKTOP-E2E.md](docs/DESKTOP-E2E.md)。

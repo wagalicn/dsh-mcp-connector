@@ -3,7 +3,7 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
-const PACKAGE_NAME = 'dsh-mcp-connector';
+const PACKAGE_NAME = '@wagalicn/dsh-mcp-connector';
 const README_PATHS = ['README.md', 'README.en.md'];
 
 export function referencedVersions(text, pattern) {
@@ -11,8 +11,8 @@ export function referencedVersions(text, pattern) {
 }
 
 export function assertCurrentReferences(path, text, version) {
-  const npmVersions = referencedVersions(text, /dsh-mcp-connector@(\d+\.\d+\.\d+)/g);
-  const releaseVersions = referencedVersions(text, /releases\/tag\/v(\d+\.\d+\.\d+)/g);
+  const npmVersions = referencedVersions(text, /dsh-mcp-connector@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/g);
+  const releaseVersions = referencedVersions(text, /releases\/tag\/v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/g);
   const errors = [];
 
   if (npmVersions.length === 0) errors.push(`missing ${PACKAGE_NAME}@<version> reference`);

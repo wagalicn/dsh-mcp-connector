@@ -18,9 +18,9 @@ export async function syncProductDocs({root = process.cwd(), check = false} = {}
   const zh = `截图与 GIF 采集自 v${capture.sourceVersion}（${capture.capturedOn}）无凭据 Mock 页面，展示界面而非真实业务验收；市场数量是测试夹具。来源与更新方法见 [素材说明](docs/screenshots/README.md)。`;
   const en = `English UI screenshots and GIF were captured from v${englishAssets.capture.sourceVersion} (${englishAssets.capture.capturedOn}), using the credential-free Mock harness. Provider content retains its original language. They demonstrate UI, not real business acceptance; counts are fixtures. See [asset provenance](docs/screenshots/README.md).`;
   const blocks = {
-    'README.md': { version: `当前公开版本为 [\`dsh-mcp-connector@${v}\`](https://www.npmjs.com/package/dsh-mcp-connector)，对应 [GitHub Release v${v}](https://github.com/duhu2000/dsh-mcp-connector/releases/tag/v${v})。`, media: zh },
-    'README.en.md': { version: `The current public version is [\`dsh-mcp-connector@${v}\`](https://www.npmjs.com/package/dsh-mcp-connector), with [GitHub Release v${v}](https://github.com/duhu2000/dsh-mcp-connector/releases/tag/v${v}).`, media: en },
-    'docs/tutorials/FIRST-SUCCESS-SCENARIOS.md': { version: `正式 \`dsh-mcp-connector@${v}\`` },
+    'README.md': { version: `当前公开版本为 [\`@wagalicn/dsh-mcp-connector@${v}\`](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)，对应 [GitHub Release v${v}](https://github.com/wagalicn/dsh-mcp-connector/releases/tag/v${v})。`, media: zh },
+    'README.en.md': { version: `The current public version is [\`@wagalicn/dsh-mcp-connector@${v}\`](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector), with [GitHub Release v${v}](https://github.com/wagalicn/dsh-mcp-connector/releases/tag/v${v}).`, media: en },
+    'docs/tutorials/FIRST-SUCCESS-SCENARIOS.md': { version: `正式 \`@wagalicn/dsh-mcp-connector@${v}\`` },
     'docs/screenshots/README.md': { media: `本组 ${assets.screenshots.length} 张截图和 GIF 均从 v${capture.sourceVersion} 于 ${capture.capturedOn} 重新采集，未修改截图中的版本文字。` },
   };
   const drift = [];

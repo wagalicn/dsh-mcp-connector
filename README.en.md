@@ -1,5 +1,7 @@
 # MCP Connector: a Specialist Data Marketplace for DeepSeek Harness
 
+> **Intranet-enhanced fork** of [duhu2000/dsh-mcp-connector](https://github.com/duhu2000/dsh-mcp-connector) (MIT), maintained by wagalicn. Adds corporate intranet MCP support: hostname/suffix/CIDR allowlist, plain HTTP for intranet hosts, private CA certificates and HTTP proxy. Install with `dsh plugin --profile desktop add github:wagalicn/dsh-mcp-connector` (or `add @wagalicn/dsh-mcp-connector` once published to npm). Config keys `intranetAllowlist`, `intranetCaCertFiles`, `proxyUrl` are documented in [cordis.patch.yml](cordis.patch.yml).
+
 
 
 > MCP Connector for DeepSeek Harness: a data marketplace connecting specialist providers and open data sources. Browse 100+ connectors, manage authorization, search tools and troubleshoot MCP connections.
@@ -11,14 +13,14 @@
 
 | 分类 | 连接器数量 | 主要连接器 |
 |---|---:|---|
-| [企业数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E4%BC%81%E4%B8%9A%E6%95%B0%E6%8D%AE) | 2 | [企查查·企业工商](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[企查查·招投标](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json) |
+| [企业数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E4%BC%81%E4%B8%9A%E6%95%B0%E6%8D%AE) | 2 | [企查查·企业工商](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[企查查·招投标](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json) |
 | [金融投资](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E9%87%91%E8%9E%8D%E6%8A%95%E8%B5%84) | 22 | [Wind·股票数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/wind-stock-data.json)、[TuShare](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/tushare.json)、[AKShare](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/akshare.json) 等 |
-| [法律合规](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%B3%95%E5%BE%8B%E5%90%88%E8%A7%84) | 7 | [企查查·法律数据](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[北大法宝·法律检索](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/pkulaw-legal.json)、[巴西参议院开放数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/brazil-senate-open-data.json) 等 |
+| [法律合规](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%B3%95%E5%BE%8B%E5%90%88%E8%A7%84) | 7 | [企查查·法律数据](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[北大法宝·法律检索](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/pkulaw-legal.json)、[巴西参议院开放数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/brazil-senate-open-data.json) 等 |
 | [调研分析](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E8%B0%83%E7%A0%94%E5%88%86%E6%9E%90) | 58 | [飞常准航空数据](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/variflight-aviation-data.json)、[智慧芽专利与文献](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/patsnap.json)、[OpenAlex 全球学术研究](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/openalex-research-catalog.json) 等 |
 | [办公协作](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%8A%9E%E5%85%AC%E5%8D%8F%E4%BD%9C) | 17 | [腾讯文档](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/tencent-docs.json)、[飞书开放平台](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/feishu.json)、[Notion](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/notion.json) 等 |
 | [开发工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7) | 24 | [GitHub](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/github.json)、[Playwright](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/playwright.json)、[Chrome DevTools](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/chrome-devtools.json) 等 |
 | [设计创意](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E8%AE%BE%E8%AE%A1%E5%88%9B%E6%84%8F) | 10 | [Canva 可画](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/canva.json)、[draw.io](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/drawio.json)、[可灵 AI（AceDataCloud）](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/kling.json) 等 |
-| [效率工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7) | 7 | [企查查·智能文档解析](https://github.com/duhu2000/dsh-mcp-connector/blob/main/catalog/catalog.json)、[高德地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/amap.json)、[百度地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/baidu-maps.json) 等 |
+| [效率工具](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7) | 7 | [企查查·智能文档解析](https://github.com/wagalicn/dsh-mcp-connector/blob/main/catalog/catalog.json)、[高德地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/amap.json)、[百度地图](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/baidu-maps.json) 等 |
 | [其他](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md#%E5%85%B6%E4%BB%96) | 2 | [FlyBest·AI 订酒店](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/flybest-hotels.json)、[QVerisMCP](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/connectors/qveris-capability-network.json) |
 
 [完整分类目录](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/CONNECTOR-DIRECTORY.md) · [近期新增](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/RECENT-ADDITIONS.md)
@@ -38,7 +40,7 @@ OAuth availability depends on each provider's client-registration policy and acc
 
 The homepage shows ten data-source recommendations in a fixed order: Qichacha company data, Wind stock data, Amap, PatSnap, Qichacha legal data, PKULaw, TuShare, OpenAlex, PubMed, and IMF. All available recommended cards are expanded by default. This is a curated selection, not a usage ranking. Community adapters are not official institutional MCP products. Verify authorization, entitlements and actual calls separately. Office and developer connectors remain accessible through categories and search.
 
-![Homepage recommendations — English UI](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/08-ten-recommendations.jpg)
+![Homepage recommendations — English UI](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/08-ten-recommendations.jpg)
 
 ### Tool discovery and troubleshooting
 
@@ -54,14 +56,14 @@ Smart loading has shipped since plugin version `0.2.111`. Compatibility mode is 
 
 Preparing a real tool requires an independent read-only review and trusted signed evidence bound to its full definition fingerprint. Combining duplicate sources requires a separate equivalence review. An administrator must provision the trust keys and review evidence for the target environment. Token savings on real model requests still need to be measured. [Enablement, evidence delivery and rollback](docs/SESSION-TOOL-INJECTION.md#qcc-enterprise-smart-loading)
 
-[Chinese user guide](docs/USER-GUIDE.md) · [Connector onboarding](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md) · [First contribution](docs/FIRST-CONTRIBUTION.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/duhu2000/dsh-mcp-connector/issues)
+[Chinese user guide](docs/USER-GUIDE.md) · [Connector onboarding](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md) · [First contribution](docs/FIRST-CONTRIBUTION.md) · [Contributing](CONTRIBUTING.md) · [Issues](https://github.com/wagalicn/dsh-mcp-connector/issues)
 
-[![CI](https://github.com/duhu2000/dsh-mcp-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/duhu2000/dsh-mcp-connector/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/dsh-mcp-connector.svg)](https://www.npmjs.com/package/dsh-mcp-connector)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-mcp-connector.svg)](https://www.npmjs.com/package/dsh-mcp-connector)
-[![GitHub stars](https://img.shields.io/github/stars/duhu2000/dsh-mcp-connector?style=flat)](https://github.com/duhu2000/dsh-mcp-connector/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/duhu2000/dsh-mcp-connector?style=flat)](https://github.com/duhu2000/dsh-mcp-connector/forks)
-[![GitHub Release](https://img.shields.io/github/v/release/duhu2000/dsh-mcp-connector)](https://github.com/duhu2000/dsh-mcp-connector/releases/latest)
+[![CI](https://github.com/wagalicn/dsh-mcp-connector/actions/workflows/ci.yml/badge.svg)](https://github.com/wagalicn/dsh-mcp-connector/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@wagalicn/dsh-mcp-connector.svg)](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)
+[![npm downloads](https://img.shields.io/npm/dm/@wagalicn/dsh-mcp-connector.svg)](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector)
+[![GitHub stars](https://img.shields.io/github/stars/wagalicn/dsh-mcp-connector?style=flat)](https://github.com/wagalicn/dsh-mcp-connector/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/wagalicn/dsh-mcp-connector?style=flat)](https://github.com/wagalicn/dsh-mcp-connector/forks)
+[![GitHub Release](https://img.shields.io/github/v/release/wagalicn/dsh-mcp-connector)](https://github.com/wagalicn/dsh-mcp-connector/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Registry connectors](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fduhu2000%2Fdsh-mcp-connector-registry%2Fmain%2Fcatalog-stats.json&query=%24.registryCount&label=Registry%20connectors&color=5865f2)](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/catalog-stats.json)
 [![Marketplace cards](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fduhu2000%2Fdsh-mcp-connector-registry%2Fmain%2Fcatalog-stats.json&query=%24.marketCount&label=Marketplace%20cards&color=16a34a)](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/catalog-stats.json)
@@ -75,22 +77,22 @@ Explore enterprise, financial, legal and research data, alongside office and dev
 The directory updates independently of npm releases. Candidate drafts are excluded; tool discovery does not prove every business call succeeds.
 
 <!-- npm-download-trend:start -->
-[![npm 累计下载趋势](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/metrics/npm-downloads.png)](https://github.com/duhu2000/dsh-mcp-connector/blob/main/docs/metrics/npm-downloads.json)
-npm downloads include upgrades, repeat installs and automation; they are not unique users or successful installs. The chart shows its UTC cutoff. [Install](#get-started) · [First successful connection](https://github.com/duhu2000/dsh-mcp-connector/blob/main/docs/tutorials/FIRST-SUCCESS-SCENARIOS.md)
+[![npm 累计下载趋势](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/metrics/npm-downloads.png)](https://github.com/wagalicn/dsh-mcp-connector/blob/main/docs/metrics/npm-downloads.json)
+npm downloads include upgrades, repeat installs and automation; they are not unique users or successful installs. The chart shows its UTC cutoff. [Install](#get-started) · [First successful connection](https://github.com/wagalicn/dsh-mcp-connector/blob/main/docs/tutorials/FIRST-SUCCESS-SCENARIOS.md)
 <!-- npm-download-trend:end -->
 
 ## Get started
 
-Search for **`dsh-mcp-connector`** in your plugin marketplace, or install into the profile actually loaded by your host. For Desktop, launch the app once to initialize it, register or repair its CLI through the app menu's **Manage dsh Command…**, then fully quit the app and run in a new terminal:
+Search for **`@wagalicn/dsh-mcp-connector`** in your plugin marketplace, or install into the profile actually loaded by your host. For Desktop, launch the app once to initialize it, register or repair its CLI through the app menu's **Manage dsh Command…**, then fully quit the app and run in a new terminal:
 
 ```bash
-dsh plugin --profile desktop add dsh-mcp-connector
+dsh plugin --profile desktop add @wagalicn/dsh-mcp-connector
 ```
 
 For default Web:
 
 ```bash
-dsh plugin --profile web add dsh-mcp-connector
+dsh plugin --profile web add @wagalicn/dsh-mcp-connector
 ```
 
 For custom deployments, replace the profile name and use the same `DSH_HOME` as the host. The npm-installed CLI may reject management of `desktop`; use the Desktop-provided CLI in that case.
@@ -107,9 +109,9 @@ For a first successful use, confirm the connection and scope in Installed, find 
 
 First-success guide (Chinese): [install → connect → find a tool → make the first read-only call](docs/tutorials/README.md). Task details: [three acceptance-ready scenarios](docs/tutorials/FIRST-SUCCESS-SCENARIOS.md) · [migrate `mcpServers` JSON](docs/tutorials/JSON-MIGRATION.md) · [diagnose OAuth](docs/tutorials/OAUTH-DIAGNOSTICS.md) · [find and recover tools](docs/tutorials/TOOL-SEARCH-RECOVERY.md) · [trusted status copy](docs/tutorials/TRUSTED-STATUS-COPY.md).
 
-![MCP Connector walkthrough — English UI](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/demo.gif)
+![MCP Connector walkthrough — English UI](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/demo.gif)
 
-If the plugin helps you connect an MCP server faster, consider [starring the repository](https://github.com/duhu2000/dsh-mcp-connector/stargazers), [submitting a connector](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md), or [contributing a fix](CONTRIBUTING.md).
+If the plugin helps you connect an MCP server faster, consider [starring the repository](https://github.com/wagalicn/dsh-mcp-connector/stargazers), [submitting a connector](https://github.com/duhu2000/dsh-mcp-connector-registry/blob/main/docs/ONBOARDING.md), or [contributing a fix](CONTRIBUTING.md).
 
 ## What MCP Connector provides
 
@@ -157,13 +159,13 @@ As of 2026-12-02, the public Registry publishes 145 connector descriptors. After
 
 | Marketplace overview | Connector details and curated prompts |
 |---|---|
-| ![Marketplace overview](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/01-market-overview.jpg) | ![Connector details](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/02-connector-detail.jpg) |
+| ![Marketplace overview](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/01-market-overview.jpg) | ![Connector details](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/02-connector-detail.jpg) |
 | Tool discovery, descriptions, and scrolling | JSON import |
-| ![Tool discovery](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/03-tool-discovery.jpg) | ![JSON import](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/04-json-import.jpg) |
+| ![Tool discovery](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/03-tool-discovery.jpg) | ![JSON import](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/04-json-import.jpg) |
 | Unified tool search and sources | Parameter details and safe schema |
-| ![Unified tool search](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/05-unified-tool-search.png) | ![Tool parameter details](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/06-tool-parameters.png) |
+| ![Unified tool search](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/05-unified-tool-search.png) | ![Tool parameter details](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/06-tool-parameters.png) |
 | Connection diagnostics and last-success cache |  |
-| ![Connection diagnostics](https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/docs/screenshots/en/07-connection-diagnostics.png) |  |
+| ![Connection diagnostics](https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/docs/screenshots/en/07-connection-diagnostics.png) |  |
 
 <!-- generated:media -->English UI screenshots and GIF were captured from v0.2.133 (2026-12-23), using the credential-free Mock harness. Provider content retains its original language. They demonstrate UI, not real business acceptance; counts are fixtures. See [asset provenance](docs/screenshots/README.md).<!-- /generated:media -->
 
@@ -175,15 +177,15 @@ Desktop requires its own CLI and must be initialized and fully quit before insta
 
 ```bash
 # Desktop-provided CLI
-dsh plugin --profile desktop add dsh-mcp-connector
+dsh plugin --profile desktop add @wagalicn/dsh-mcp-connector
 # Default Web
-dsh plugin --profile web add dsh-mcp-connector
+dsh plugin --profile web add @wagalicn/dsh-mcp-connector
 ```
 
 For custom deployments, use the actual profile name and the host's `DSH_HOME`. Default Web can also use the installer (set `DSH_PROFILE` for other profiles):
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/duhu2000/dsh-mcp-connector/main/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/wagalicn/dsh-mcp-connector/main/install.sh)
 ```
 
 Run the same command again to upgrade. Fully quit and restart DeepSeek Harness Desktop after installation or upgrade. For `dsh web`, stop the original process before starting it again; `EADDRINUSE 127.0.0.1:3080` means another instance is already listening.
@@ -253,6 +255,33 @@ The default bundle configuration is in `cordis.patch.yml`:
 
 Set `catalogUrl` to an empty string for an explicitly offline/private setup. A custom non-default URL is used as-is and does not fall back to the public registry.
 
+### Intranet MCP servers and private CAs (added by this fork)
+
+Append the following fields to the default configuration to connect intranet MCP servers or private catalogs. With none of them set, behavior is identical to upstream (intranet, loopback, and plain HTTP remain denied by default):
+
+```yaml
+- id: mcp-connector
+  name: dsh-mcp-connector
+  config:
+    catalogUrl: 'https://mcp-registry.corp.example/catalog.json'
+    # Allowed private hostnames, suffixes, CIDRs, or literal addresses; unlisted intranet targets stay blocked.
+    intranetAllowlist:
+      - 'mcp.corp.example'
+      - '*.svc.corp.example'
+      - '10.20.0.0/16'
+      - '192.168.1.23'
+    # Optional: private CA certificate PEM file paths (PEM text may also be embedded directly).
+    intranetCaCertFiles:
+      - 'C:/certs/corp-root-ca.pem'
+    # Optional: HTTP proxy for requests initiated by the plugin (probes, health checks, discovery, OAuth, remote catalog).
+    proxyUrl: 'http://proxy.corp.example:8080'
+```
+
+- Allowlisted hosts may use plain `http://` and resolve to private/loopback addresses. Metadata addresses, link-local ranges, public IPs, and unlisted intranet targets remain rejected. Overly broad or dangerous ranges such as `10.0.0.0/7`, `169.254.0.0/16`, or `0.0.0.0/8` are rejected with an error.
+- An explicit `proxyUrl` takes precedence over `HTTP_PROXY`/`HTTPS_PROXY`. When `intranetCaCertFiles` is also set, proxied requests use that CA.
+- **Limitation**: `proxyUrl` and `intranetCaCertFiles` apply only to requests made by this plugin (health checks, tool discovery, connection validation, OAuth discovery/token exchange, the legacy SSE host bridge, and the remote catalog). The DSH built-in `mcp-client` opens the actual MCP connection with its own TLS/network stack and does not read the plugin's CA or proxy; for an intranet HTTPS server using a private CA, also trust that CA in the OS or set `NODE_EXTRA_CA_CERTS` for the DSH process. Plain intranet HTTP needs nothing extra.
+- Reload the plugin (or restart DSH) after changing these settings.
+
 Remote catalog requests (including the fallback source) honor `HTTP_PROXY`, `HTTPS_PROXY`, and `NO_PROXY`, as well as their lowercase forms. A lowercase variable takes precedence when both forms are present; HTTPS uses `HTTP_PROXY` when `HTTPS_PROXY` is absent. Use an HTTP(S) proxy URL and configure `NO_PROXY` for destinations that should connect directly (for example, `localhost,127.0.0.1`). This works on Node.js 20+ without `--use-env-proxy` and does not change the Host's global fetch dispatcher or MCP transport settings.
 
 The proxy variables must be present in the running DSH process. After changing them, fully exit and restart DSH Desktop or launch `dsh web` from a shell with those variables set; changing Windows user environment variables does not update an already-running process. The connector does not read OS proxy settings or infer a local proxy address.
@@ -315,7 +344,7 @@ npm run dev:ui
 
 Every Registry merge regenerates `catalog-stats.json`; an hourly workflow in this repository synchronizes the Chinese and English product copy plus a local stats snapshot. The static npm README updates with package releases, while the live badges above read the Registry directly and therefore stay current without another npm release.
 
-<!-- generated:version -->The current public version is [`dsh-mcp-connector@0.2.133`](https://www.npmjs.com/package/dsh-mcp-connector), with [GitHub Release v0.2.133](https://github.com/duhu2000/dsh-mcp-connector/releases/tag/v0.2.133).<!-- /generated:version -->
+<!-- generated:version -->The current public version is [`@wagalicn/dsh-mcp-connector@0.2.133-intranet.1`](https://www.npmjs.com/package/@wagalicn/dsh-mcp-connector), with [GitHub Release v0.2.133-intranet.1](https://github.com/wagalicn/dsh-mcp-connector/releases/tag/v0.2.133-intranet.1).<!-- /generated:version -->
 
 See [CHANGELOG.md](CHANGELOG.md) for version history and [docs/DESKTOP-E2E.md](docs/DESKTOP-E2E.md) for the Desktop release checklist.
 

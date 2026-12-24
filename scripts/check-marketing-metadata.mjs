@@ -45,7 +45,7 @@ export async function checkMarketingMetadata({ live = false, liveGithub = live, 
     readJson('package.json'),
     readText('README.md'),
     readText('README.en.md'),
-    readText('duhu2000__dsh-mcp-connector.yml'),
+    readText('wagalicn__dsh-mcp-connector.yml'),
     readText('CONTRIBUTING.md'),
     readText('ui/index.html'),
   ]);
